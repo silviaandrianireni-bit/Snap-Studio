@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snap Studio ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =================================
+     ENTRANCE PAGE
+================================= -->
+
+<section id="entrance">
+
+    <div class="entrance-decor decor-one">✿</div>
+    <div class="entrance-decor decor-two">♡</div>
+    <div class="entrance-decor decor-three">✧</div>
+    <div class="entrance-decor decor-four">୨୧</div>
+
+    <div class="entrance-content">
+
+        <p class="entrance-subtitle">WELCOME TO YOUR LITTLE HAPPY PLACE</p>
+
+        <h1 class="entrance-title">
+            SNAP <span>STUDIO</span>
+        </h1>
+
+        <p class="entrance-description">
+            A little booth, a lot of memories.
+        </p>
+
+        <div class="booth">
+
+            <div class="booth-sign">
+                <span>♡ SNAP STUDIO ♡</span>
+            </div>
+
+            <div class="booth-lights">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="booth-interior">
+
+                <div class="booth-curtain curtain-left"></div>
+                <div class="booth-curtain curtain-right"></div>
+
+                <div class="booth-inside">
+                    <div class="inside-heart">♡</div>
+                    <p>YOUR MOMENT STARTS HERE</p>
+                    <div class="inside-stars">✦ ✧ ✦</div>
+                </div>
+
+                <div class="booth-door door-left">
+                    <div class="door-window"></div>
+                    <div class="door-handle"></div>
+                </div>
+
+                <div class="booth-door door-right">
+                    <div class="door-window"></div>
+                    <div class="door-handle"></div>
+                </div>
+
+            </div>
+
+            <div class="booth-bottom">
+                <span>PHOTOBOOTH • EST. 2026</span>
+            </div>
+
+        </div>
+
+        <button id="enterBooth" class="enter-button">
+            OPEN THE BOOTH
+            <span>♡</span>
+        </button>
+
+        <p class="entrance-footer">
+            TAKE A PICTURE, KEEP A MEMORY
+        </p>
+
+    </div>
+</section>
+
+
+<!-- =================================
+     MAIN PHOTOBOOTH
+================================= -->
+
+<main id="mainWebsite">
+
+    <header class="header">
+        <div class="logo">SNAP <span>STUDIO</span> ♡</div>
+        <p>your little memory corner</p>
+    </header>
+
+    <section class="hero">
+        <p class="eyebrow">CAPTURE YOUR MOMENTS</p>
+        <h1>Let's make some <i>memories.</i></h1>
+        <p>Strike a pose, choose your favorite filter, and smile!</p>
+    </section>
+
+    <div class="container">
+
+        <!-- CAMERA -->
+
+        <section class="camera-section">
+
+            <div class="camera-frame">
+
+                <video id="video" autoplay playsinline muted></video>
+
+                <div id="placeholder" class="placeholder">
+                    <span class="camera-icon">♡</span>
+                    <h3>Your camera is waiting</h3>
+                    <p>Turn on your camera to get started.</p>
+                </div>
+
+                <div id="countdown" class="countdown"></div>
+
+            </div>
+
+            <p id="cameraStatus" class="camera-status">
+                Camera is off
+            </p>
+
+            <div class="camera-controls">
+
+                <button id="startCamera" class="btn primary">
+                    Turn On Camera
+                </button>
+
+                <button id="mirrorBtn" class="btn secondary">
+                    Mirror: ON
+                </button>
+
+                <button id="captureBtn" class="btn primary" disabled>
+                    Take Pictures ♡
+                </button>
+
+                <button id="stopCamera" class="btn secondary" disabled>
+                    Turn Off
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- GALLERY -->
+
+        <section class="gallery-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>Photo Gallery</h2>
+                </div>
+
+                <span id="photoCount">0/4</span>
+            </div>
+
+            <div id="photoGallery" class="photo-gallery"></div>
+
+            <div id="emptyState" class="empty-state">
+                <span>✿</span>
+                <p>Your lovely pictures will appear here.</p>
+            </div>
+
+        </section>
+
+        <!-- STRIP -->
+
+        <section id="stripSection" class="strip-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR LITTLE KEEPSAKE</p>
+                    <h2>Your Photostrip</h2>
+                </div>
+            </div>
+
+            <div id="downloadArea" class="download-area" style="display:none">
+
+                <canvas id="stripCanvas"></canvas>
+
+                <div class="strip-actions">
+                    <button id="downloadStrip" class="btn primary">
+                        Download Photostrip ♡
+                    </button>
+
+                    <button id="retakeBtn" class="btn secondary">
+                        Retake Photos
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        Made with love at Snap Studio ♡
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+<!-- ENTRANCE ANIMATION SCRIPT -->
+
+<script>
+const enterButton = document.getElementById("enterBooth");
+const entrance = document.getElementById("entrance");
+const mainWebsite = document.getElementById("mainWebsite");
+
+enterButton.addEventListener("click", function() {
+
+    entrance.classList.add("opening");
+
+    setTimeout(function() {
+        entrance.style.display = "none";
+
+        mainWebsite.classList.add("visible");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+    }, 1500);
+
+});
+</script>
+
+</body>
+</html>
